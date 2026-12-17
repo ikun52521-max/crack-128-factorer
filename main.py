@@ -44,10 +44,9 @@ def is_prime(n):
         if n % p == 0:
             return n == p
     d = n - 1
-    r = 0
-    while d % 2 == 0:
-        d //= 2
-        r += 1
+    # r = exponent of 2 in n - 1, via the lowest set bit (no loop needed).
+    r = (d & -d).bit_length() - 1
+    d >>= r
     for a in _MR_BASES:
         a %= n
         if a == 0:
